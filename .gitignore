@@ -1,0 +1,21 @@
+# Server credentials and tokens (OAuth)
+server/credentials.json
+server/token.json
+
+# Backups
+*.tar.gz
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

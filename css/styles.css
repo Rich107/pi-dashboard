@@ -1,0 +1,267 @@
+/* Raspberry Pi Official Screen: 800x480px */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background-color: #0a0a0a;
+    color: #e0e0e0;
+    width: 800px;
+    height: 480px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+/* Alert Overlay - for flashing notifications */
+.alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.alert-overlay.flash-red {
+    background-color: rgba(255, 0, 0, 0.4);
+    animation: flash 1s ease-in-out infinite;
+}
+
+.alert-overlay.flash-yellow {
+    background-color: rgba(255, 255, 0, 0.3);
+    animation: flash 2s ease-in-out infinite;
+}
+
+.alert-overlay.flash-white {
+    background-color: rgba(255, 255, 255, 0.2);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.6; }
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+    display: flex;
+    width: 800px;
+    height: 480px;
+    gap: 10px;
+    padding: 10px;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel-left {
+    flex: 1;
+    min-width: 390px;
+}
+
+.panel-right {
+    flex: 1;
+    min-width: 390px;
+}
+
+/* Widget Styles */
+.widget {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+}
+
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #3a3a3a;
+}
+
+.widget-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #4a9eff;
+}
+
+.current-date {
+    font-size: 12px;
+    color: #888;
+    font-weight: 500;
+}
+
+.widget-status {
+    font-size: 11px;
+    color: #666;
+    font-style: italic;
+}
+
+.widget-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+.widget-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.widget-content::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 3px;
+}
+
+.widget-content::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+
+.widget-content::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Calendar Widget Specific */
+#calendar-widget {
+    height: 460px;
+}
+
+.event-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.event-item {
+    background: #252525;
+    border-left: 4px solid #4a9eff;
+    padding: 10px;
+    border-radius: 4px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-item:hover {
+    transform: translateX(2px);
+    box-shadow: 0 2px 6px rgba(74, 158, 255, 0.3);
+}
+
+.event-item.upcoming-soon {
+    border-left-color: #ff9500;
+    background: #2a2416;
+}
+
+.event-item.happening-now {
+    border-left-color: #ff3b30;
+    background: #2a1616;
+    animation: pulse-event 2s ease-in-out infinite;
+}
+
+@keyframes pulse-event {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 1; }
+}
+
+.event-time {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a9eff;
+    margin-bottom: 4px;
+}
+
+.event-item.upcoming-soon .event-time {
+    color: #ff9500;
+}
+
+.event-item.happening-now .event-time {
+    color: #ff3b30;
+}
+
+.event-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e0e0e0;
+    margin-bottom: 2px;
+}
+
+.event-relative-time {
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.loading {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+    font-size: 13px;
+}
+
+.error {
+    color: #ff3b30;
+    padding: 10px;
+    background: #2a1616;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* GCP Logs Widget */
+#gcp-widget {
+    height: 225px;
+}
+
+.log-container {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+}
+
+.placeholder-text {
+    color: #666;
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* Custom Widget */
+#custom-widget {
+    height: 225px;
+}
+
+.custom-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

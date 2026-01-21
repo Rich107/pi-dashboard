@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pi Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Alert overlay for flashing notifications -->
+    <div id="alert-overlay" class="alert-overlay"></div>
+    
+    <div class="dashboard-container">
+        <!-- Left Panel: Calendar -->
+        <div class="panel panel-left">
+            <div class="widget" id="calendar-widget">
+                <div class="widget-header">
+                    <h2>Upcoming Events</h2>
+                    <div class="current-date" id="current-date"></div>
+                </div>
+                <div class="widget-content">
+                    <div id="calendar-events" class="event-list">
+                        <div class="loading">Loading events...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: GCP Logs and other widgets -->
+        <div class="panel panel-right">
+            <div class="widget" id="gcp-widget">
+                <div class="widget-header">
+                    <h2>GCP Logs</h2>
+                    <div class="widget-status" id="gcp-status">Coming Soon</div>
+                </div>
+                <div class="widget-content">
+                    <div id="gcp-logs" class="log-container">
+                        <p class="placeholder-text">GCP Logs Explorer integration placeholder</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional widget slots -->
+            <div class="widget" id="custom-widget">
+                <div class="widget-header">
+                    <h2>Custom Widget</h2>
+                </div>
+                <div class="widget-content">
+                    <div id="custom-content" class="custom-container">
+                        <p class="placeholder-text">Add your own widgets here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Configuration (replace with your API key) -->
+    <script src="js/config.js"></script>
+    
+    <!-- Core Dashboard System -->
+    <script src="js/dashboard.js"></script>
+    
+    <!-- Widgets -->
+    <script src="js/widgets/calendar.js"></script>
+    <script src="js/widgets/gcp-logs.js"></script>
+    
+    <!-- Initialize -->
+    <script>
+        // Start the dashboard
+        Dashboard.init();
+    </script>
+</body>
+</html>
